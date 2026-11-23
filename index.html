@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мария Белканова — организатор пространства</title>
+<meta name="description" content="Организация пространства, переезды под ключ и проектирование мебели. Мария Белканова — эксперт Первого канала, сертифицированный организатор пространства.">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --bg-soft:#F1EAE0;
+    --card:#FFFFFF;
+    --ink:#3A3632;
+    --ink-soft:#7A7268;
+    --accent:#C0896D;        /* dusty rose from logo folders */
+    --accent-dark:#A66F52;
+    --accent-soft:#E8CDBE;   /* light pink from logo */
+    --sand:#C9B08C;          /* beige from logo */
+    --line:#E4DCD0;
+    --error:#B85C5C;
+    --ok:#6E8B6A;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(58,54,50,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    line-height:1.55;min-width:320px;overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:72px 0}
+  h2{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+  .sub{color:var(--ink-soft);font-size:17px;max-width:640px;margin-bottom:36px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,247,242,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;padding:12px 24px;max-width:1120px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:40px;height:40px;object-fit:cover;border-radius:10px;opacity:.9}
+  .brand span{font-weight:700;font-size:15px;letter-spacing:.01em}
+  .nav-links{display:flex;gap:22px;margin-left:auto}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-size:14.5px;transition:color .15s}
+  .nav-links a:hover{color:var(--accent-dark)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:#fff;border:none;cursor:pointer;
+    font-size:15px;font-weight:600;text-decoration:none;
+    padding:12px 22px;border-radius:999px;transition:background .15s,transform .1s;
+    min-height:44px;
+  }
+  .btn:hover{background:var(--accent-dark)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent-dark);background:transparent}
+  .nav .btn{margin-left:4px;padding:10px 18px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:80px 0 56px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--accent-dark);font-size:13px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.14em;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:20px 0 32px;font-size:18px;color:var(--ink-soft);max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-photo{position:relative}
+  .hero-photo .frame{
+    border-radius:200px 200px 24px 24px;overflow:hidden;
+    box-shadow:var(--shadow);border:6px solid #fff;
+  }
+  .hero-photo .frame img{width:100%;height:440px;object-fit:cover}
+  .watermark{
+    position:absolute;right:-30px;top:-40px;width:150px;height:150px;
+    opacity:.10;pointer-events:none;border-radius:34px;
+  }
+  .hero-facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--ink-soft);font-size:14.5px}
+  .hero-facts div{display:flex;align-items:center;gap:8px}
+
+  /* ---------- services ---------- */
+  #services{background:var(--bg-soft)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:26px;cursor:pointer;transition:border-color .15s,box-shadow .15s;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .card:hover{box-shadow:var(--shadow)}
+  .card.selected{border-color:var(--accent)}
+  .card .check{
+    position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;
+    border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:transparent;transition:all .15s;
+  }
+  .card.selected .check{background:var(--accent);border-color:var(--accent);color:#fff}
+  .card .icon{font-size:30px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:10px}
+  .card .solves{color:var(--ink-soft);font-size:14.5px;margin-bottom:14px}
+  .card ul{list-style:none;margin-bottom:20px}
+  .card li{font-size:14px;color:var(--ink);padding:5px 0 5px 22px;position:relative}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .card .order{margin-top:auto}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
+  .about-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .about-photo img{width:100%;height:380px;object-fit:cover;object-position:top}
+  .about-name{font-size:24px;font-weight:700;margin-bottom:4px}
+  .about-role{color:var(--accent-dark);font-weight:600;font-size:15px;margin-bottom:22px}
+  .about-list{list-style:none}
+  .about-list li{padding:12px 0 12px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:16px}
+  .about-list li:last-child{border-bottom:none}
+  .about-list li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+  .about-list a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+  .about-list a:hover{color:var(--accent)}
+
+  /* ---------- certificates ---------- */
+  #certs{background:var(--bg-soft)}
+  .certs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+  .cert-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+  .cert-img img{width:100%;height:auto}
+  .cert-list{display:grid;gap:12px}
+  .cert-item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;font-size:15.5px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .cert-item b{color:var(--accent-dark);font-weight:700}
+  .cert-note{color:var(--ink-soft);font-size:14px;margin-bottom:18px}
+
+  /* ---------- portfolio ---------- */
+  .acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:14px;overflow:hidden}
+  .acc-head{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:none;border:none;cursor:pointer;padding:18px 22px;text-align:left;
+    font-size:17px;font-weight:600;color:var(--ink);font-family:inherit;
+  }
+  .acc-head:hover{color:var(--accent-dark)}
+  .acc-head .count{color:var(--ink-soft);font-size:13.5px;font-weight:400;margin-left:auto;margin-right:14px}
+  .acc-head .arrow{transition:transform .2s;color:var(--accent);font-size:18px;flex:none}
+  .acc.open .arrow{transform:rotate(180deg)}
+  .acc-body{display:none;padding:0 22px 22px}
+  .acc.open .acc-body{display:block}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pgrid img{width:100%;height:170px;object-fit:cover;border-radius:12px;transition:transform .2s}
+  .pgrid img:hover{transform:scale(1.03)}
+  .full-portfolio{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .full-portfolio a{color:var(--accent-dark);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent-soft);padding-bottom:2px}
+  .full-portfolio a:hover{border-bottom-color:var(--accent)}
+
+  /* ---------- form ---------- */
+  #order{background:var(--bg-soft)}
+  .form-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:34px;max-width:560px;
+  }
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+  .field input{
+    width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);
+    transition:border-color .15s;
+  }
+  .field select{
+    width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);
+    transition:border-color .15s;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7268' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  .field input.invalid,.field select.invalid{border-color:var(--error)}
+  .err{display:none;color:var(--error);font-size:13px;margin-top:6px}
+  .err.show{display:block}
+  .success{
+    display:none;background:#EDF4EC;border:1px solid var(--ok);color:#3E5A3C;
+    border-radius:12px;padding:16px 18px;font-size:15px;margin-top:16px;
+  }
+  .success.show{display:block}
+  .form-note{font-size:13px;color:var(--ink-soft);margin-top:14px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#E8E2DA;padding:56px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .foot-brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;opacity:.85}
+  .foot-brand span{font-weight:700;font-size:16px;color:#fff}
+  .foot-desc{color:#B8AFA3;font-size:14.5px;max-width:420px;margin-bottom:24px}
+  .foot-links{display:grid;gap:12px;align-content:start}
+  .foot-links a{color:#E8E2DA;text-decoration:none;font-size:15.5px;display:flex;gap:10px;align-items:center;transition:color .15s}
+  .foot-links a:hover{color:var(--accent-soft)}
+  .foot-links .tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8F867A}
+  .channel{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:18px 20px;
+  }
+  .channel h4{font-size:15px;color:#fff;margin-bottom:6px}
+  .channel p{font-size:13.5px;color:#B8AFA3;margin-bottom:12px}
+  .copyright{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#8F867A;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-photo{max-width:440px}
+    .cards{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .about-photo{max-width:340px}
+    .certs-grid{grid-template-columns:1fr}
+    .pgrid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:420px){
+    section{padding:52px 0}
+    .wrap{padding:0 16px}
+    .hero{padding:52px 0 40px}
+    .hero-photo .frame img{height:340px}
+    .form-card{padding:22px 18px}
+    .btn{width:100%}
+    .hero-cta .btn{width:100%}
+    .nav .btn{width:auto;padding:10px 14px;font-size:14px}
+    .acc-head{padding:15px 16px;font-size:15.5px}
+    .acc-head .count{display:none}
+    .pgrid{grid-template-columns:1fr 1fr;gap:8px}
+    .pgrid img{height:130px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Мария Белканова — на главную">
+      <img src="photos/logo.jpg" alt="Логотип @vsenamesto">
+      <span>Мария Белканова</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#about">Обо мне</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <a class="btn" href="#order">Оставить заявку</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="watermark" src="photos/logo.jpg" alt="" aria-hidden="true">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Организатор пространства · Москва</span>
+        <h1>Порядок — это не про идеальность.<br><em>Это про удобную жизнь.</em></h1>
+        <p>Помогаю разобрать шкафы, выстроить системы хранения, организовать переезд без стресса и спроектировать мебель, в которой всё на своих местах.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#services">Выбрать услугу →</a>
+          <a class="btn ghost" href="#portfolio">Смотреть работы</a>
+        </div>
+        <div class="hero-facts">
+          <div>📦 80+ завершённых проектов</div>
+          <div>📺 Эксперт «Доброе утро», Первый канал</div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="frame"><img src="photos/maria.jpg" alt="Мария Белканова, организатор пространства"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <h2>Услуги</h2>
+      <p class="sub">Выберите одну услугу — она подставится в форму заявки ниже.</p>
+      <div class="cards" role="radiogroup" aria-label="Выбор услуги">
+
+        <div class="card" data-service="Организация пространства" role="radio" aria-checked="false" tabindex="0">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="icon">🗂️</div>
+          <h3>Организация пространства</h3>
+          <p class="solves">Решает проблемы: вещи не находят места, шкафы забиты, уборка занимает выходные, а «система хранения» заканчивается коробкой под диваном.</p>
+          <ul>
+            <li>Разбор вещей и аудит систем хранения</li>
+            <li>Зонирование шкафов, кухонь, кладовых</li>
+            <li>Подбор органайзеров и понятные правила хранения</li>
+            <li>Порядок, который легко поддерживать</li>
+          </ul>
+          <button class="btn order" type="button" data-order="Организация пространства">Заказать</button>
+        </div>
+
+        <div class="card" data-service="Переезд под ключ" role="radio" aria-checked="false" tabindex="0">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="icon">🚚</div>
+          <h3>Переезд под ключ</h3>
+          <p class="solves">Решает проблемы: сборы растягиваются на недели, что-то теряется, новая квартира превращается в склад коробок на месяцы.</p>
+          <ul>
+            <li>Сортировка и отказ от лишнего до переезда</li>
+            <li>Упаковка по комнатам с маркировкой</li>
+            <li>Контроль погрузки и разгрузки</li>
+            <li>Распаковка и расстановка на новом месте</li>
+          </ul>
+          <button class="btn order" type="button" data-order="Переезд под ключ">Заказать</button>
+        </div>
+
+        <div class="card" data-service="Проектирование мебели" role="radio" aria-checked="false" tabindex="0">
+          <span class="check" aria-hidden="true">✓</span>
+          <div class="icon">📐</div>
+          <h3>Проектирование мебели</h3>
+          <p class="solves">Решает проблемы: стандартная мебель не вписывается, места мало, а хочется, чтобы каждая полка работала на хранение.</p>
+          <ul>
+            <li>Проект «Умная мебель» под ваши вещи</li>
+            <li>Эргономика: продуманы глубина и высота секций</li>
+            <li>Спецификации для мебельной мастерской</li>
+            <li>Авторский надзор на установке</li>
+          </ul>
+          <button class="btn order" type="button" data-order="Проектирование мебели">Заказать</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <h2>Обо мне</h2>
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="photos/maria.jpg" alt="Мария Белканова">
+        </div>
+        <div>
+          <p class="about-name">Мария Белканова</p>
+          <p class="about-role">Организатор пространства</p>
+          <ul class="about-list">
+            <li>Постоянный эксперт на Первом канале в программе <a href="https://www.1tv.ru/shows/dobroe-utro" target="_blank" rel="noopener">«Доброе утро»</a></li>
+            <li>Ведущая workshop по хранению и порядку в Лемана Про — <a href="https://t.me/lemanapro" target="_blank" rel="noopener">канал @lemanapro</a></li>
+            <li>Работа с celebrity — <a href="https://t.me/vsenamesto/414" target="_blank" rel="noopener">пример проекта в канале</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certs">
+    <div class="wrap">
+      <h2>Сертификаты школы «Порядок Дома»</h2>
+      <p class="cert-note">Профильное образование по каждой из трёх услуг.</p>
+      <div class="certs-grid">
+        <div class="cert-img"><img src="photos/cert1.jpg" alt="Сертификат школы Порядок Дома"></div>
+        <div class="cert-img"><img src="photos/cert2.jpg" alt="Сертификат школы Порядок Дома"></div>
+      </div>
+      <div class="cert-list">
+        <div class="cert-item"><span>Обучение по проектированию <strong>«Умная мебель»</strong></span></div>
+        <div class="cert-item"><span>Прохождение курса <strong>«Система организации пространства»</strong></span></div>
+        <div class="cert-item"><span>Повышение квалификации руководителя переезда <strong>«Переезды под ключ»</strong></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <h2>Портфолио</h2>
+      <p class="sub">Примеры работ по помещениям. Раскройте категорию, чтобы посмотреть фото.</p>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>🍳 Кухни</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image28.jpg" alt="Организация кухни" loading="lazy">
+          <img src="photos/image25.jpg" alt="Системы хранения на кухне" loading="lazy">
+          <img src="photos/image22.jpg" alt="Шкаф на кухне" loading="lazy">
+          <img src="photos/image30.jpg" alt="Хранение продуктов" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>👔 Гардеробные и шкафы</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image37.jpg" alt="Гардеробная" loading="lazy">
+          <img src="photos/image47.jpg" alt="Организация шкафа" loading="lazy">
+          <img src="photos/image44.jpg" alt="Хранение одежды" loading="lazy">
+          <img src="photos/image50.jpg" alt="Гардеробная система" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>🧸 Детская</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image6.jpg" alt="Хранение в детской" loading="lazy">
+          <img src="photos/image10.jpg" alt="Игрушки в детской" loading="lazy">
+          <img src="photos/image4.jpg" alt="Одежда в детской" loading="lazy">
+          <img src="photos/image3.jpg" alt="Порядок в детской" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>🛁 Ванная и санузел</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image119.jpg" alt="Хранение в ванной" loading="lazy">
+          <img src="photos/image130.jpg" alt="Организация санузла" loading="lazy">
+          <img src="photos/image128.jpg" alt="Шкаф в ванной" loading="lazy">
+          <img src="photos/image132.jpg" alt="Средства в ванной" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>🧺 Постирочная и хозблок</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image84.jpg" alt="Постирочная" loading="lazy">
+          <img src="photos/image76.jpg" alt="Хозблок" loading="lazy">
+          <img src="photos/image82.jpg" alt="Хранение бытовой химии" loading="lazy">
+          <img src="photos/image92.jpg" alt="Организация постирочной" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>🏠 Балкон, гараж, кладовка</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image113.jpg" alt="Организация балкона" loading="lazy">
+          <img src="photos/image114.jpg" alt="Гараж" loading="lazy">
+          <img src="photos/image122.jpg" alt="Кладовка" loading="lazy">
+          <img src="photos/image110.jpg" alt="Хранение на балконе" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>🗄️ Выкатные ящики и комоды</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image73.jpg" alt="Выкатные ящики" loading="lazy">
+          <img src="photos/image74.jpg" alt="Организация комода" loading="lazy">
+          <img src="photos/image78.jpg" alt="Системы хранения в ящиках" loading="lazy">
+          <img src="photos/image75.jpg" alt="Разделители для ящиков" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" type="button" aria-expanded="false"><span>✨ Красивые детали</span><span class="count">4 фото</span><span class="arrow">▾</span></button>
+        <div class="acc-body"><div class="pgrid">
+          <img src="photos/image143.jpg" alt="Детали организации" loading="lazy">
+          <img src="photos/image150.jpg" alt="Красивое хранение" loading="lazy">
+          <img src="photos/image149.jpg" alt="Органайзеры" loading="lazy">
+          <img src="photos/image151.jpg" alt="Финальные детали проекта" loading="lazy">
+        </div></div>
+      </div>
+
+      <div class="full-portfolio">
+        <span>Нужны все 80+ примеров?</span>
+        <a href="https://docs.google.com/file/d/10Ae2-Jkm5dirJu9NVN121f5uk9U0l4uq/edit?filetype=mspresentation" target="_blank" rel="noopener">Открыть полное портфолио →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order">
+    <div class="wrap">
+      <h2>Заявка</h2>
+      <p class="sub">Имя и один контакт — телефон или почта. Отвечу и договоримся о удобное для вас время.</p>
+      <form class="form-card" id="orderForm" novalidate>
+        <div class="field">
+          <label for="name">Имя *</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+          <p class="err" id="nameErr">Пожалуйста, введите имя</p>
+        </div>
+        <div class="field">
+          <label for="contact">Телефон или e-mail *</label>
+          <input type="text" id="contact" name="contact" placeholder="+7 900 000-00-00 или mail@example.ru" autocomplete="tel">
+          <p class="err" id="contactErr">Оставьте телефон или почту, чтобы я могла связаться</p>
+        </div>
+        <div class="field">
+          <label for="serviceSelect">Выбранная услуга *</label>
+          <select id="serviceSelect" aria-describedby="serviceErr">
+            <option value="">— выберите услугу —</option>
+            <option value="Организация пространства">Организация пространства</option>
+            <option value="Переезд под ключ">Переезд под ключ</option>
+            <option value="Проектирование мебели">Проектирование мебели</option>
+          </select>
+          <p class="err" id="serviceErr">Выберите услугу из списка или карточку в блоке «Услуги»</p>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
+        <p class="form-note" id="formNote">Черновик: при отправке данные проверяются на этой странице. Приём писем будет подключён при публикации.</p>
+        <div class="success" id="successBox">
+          ✅ Спасибо! Заявка принята: <b id="successService"></b>. Свяжусь с вами по указанному контакту.
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="photos/logo.jpg" alt="Логотип @vsenamesto">
+          <span>Мария Белканова</span>
+        </div>
+        <p class="foot-desc">Организатор пространства. Порядок в доме - когда все на месте.</p>
+      </div>
+      <div class="foot-links">
+        <div><span class="tag">Телефон</span><a href="tel:+79260295549">+7 926 029-55-49</a></div>
+        <div><span class="tag">Telegram</span><a href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">@vsenamesto_online</a></div>
+        <div class="channel">
+          <h4>📢 Канал о порядке и переездах</h4>
+          <p>Полезная информация об организации пространства, переездах и рассказы о моих проектах.</p>
+          <a href="https://t.me/vsenamesto" target="_blank" rel="noopener">t.me/vsenamesto →</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Мария Белканова</span>
+      <span>@vsenamesto</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- service selection ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-service]'));
+  var serviceSelect = document.getElementById('serviceSelect');
+  var serviceErr = document.getElementById('serviceErr');
+  var selected = null;
+
+  function selectService(name){
+    selected = name;
+    cards.forEach(function(c){
+      var on = c.getAttribute('data-service') === name;
+      c.classList.toggle('selected', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (name){
+      serviceSelect.value = name;
+    }
+    hideErr(serviceErr);
+    hideErr(nameErr); hideErr(contactErr);
+    nameInput.classList.remove('invalid'); contactInput.classList.remove('invalid'); serviceSelect.classList.remove('invalid');
+  }
+
+  cards.forEach(function(c){
+    var name = c.getAttribute('data-service');
+    c.addEventListener('click', function(e){
+      if (e.target.closest('.order')) return; // handled by button
+      selectService(name);
+    });
+    c.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectService(name); }
+    });
+  });
+
+  document.querySelectorAll('.order[data-order]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      selectService(b.getAttribute('data-order'));
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  serviceSelect.addEventListener('change', function(){
+    selectService(this.value || null);
+  });
+
+  /* ---------- accordion ---------- */
+  document.querySelectorAll('.acc-head').forEach(function(h){
+    h.addEventListener('click', function(){
+      var acc = h.parentElement;
+      var open = acc.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- form validation (local, first run) ---------- */
+  var form = document.getElementById('orderForm');
+  var nameInput = document.getElementById('name');
+  var contactInput = document.getElementById('contact');
+  var nameErr = document.getElementById('nameErr');
+  var contactErr = document.getElementById('contactErr');
+  var successBox = document.getElementById('successBox');
+
+  function showErr(el, input){ el.classList.add('show'); if(input) input.classList.add('invalid'); }
+  function hideErr(el, input){ el.classList.remove('show'); if(input) input.classList.remove('invalid'); }
+
+  function validContact(v){
+    v = v.trim();
+    if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    return /\+?[\d\s()\-]{10,}/.test(v); // phone: at least 10 digits-ish
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    successBox.classList.remove('show');
+    var ok = true;
+
+    if (!nameInput.value.trim()){ showErr(nameErr, nameInput); ok = false; }
+    else hideErr(nameErr, nameInput);
+
+    if (!contactInput.value.trim()){ showErr(contactErr, contactInput); ok = false; }
+    else if (!validContact(contactInput.value)){
+      contactErr.textContent = 'Похоже, в контакте ошибка — проверьте телефон или почту';
+      showErr(contactErr, contactInput); ok = false;
+    }
+    else hideErr(contactErr, contactInput);
+
+    if (!selected || !serviceSelect.value){
+      serviceSelect.classList.add('invalid');
+      serviceErr.classList.add('show');
+      document.getElementById('services').scrollIntoView({behavior:'smooth'});
+      ok = false;
+    }
+
+    if (ok){
+      document.getElementById('successService').textContent = selected;
+      successBox.classList.add('show');
+      form.reset();
+      selectService(selected); // reset() cleared the select — restore it
+    }
+  });
+
+  nameInput.addEventListener('input', function(){ if(nameInput.value.trim()) hideErr(nameErr, nameInput); });
+  contactInput.addEventListener('input', function(){ if(contactInput.value.trim()) hideErr(contactErr, contactInput); });
+})();
+</script>
+</body>
+</html>

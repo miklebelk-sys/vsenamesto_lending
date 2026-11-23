@@ -467,7 +467,12 @@
     <div class="wrap">
       <h2>Заявка</h2>
       <p class="sub">Имя и один контакт — телефон или почта. Отвечу и договоримся о удобное для вас время.</p>
-      <form class="form-card" id="orderForm" novalidate>
+      <form class="form-card" id="orderForm" action="https://formsubmit.co/belkanovamariia@gmail.com" method="POST" novalidate>
+        <!-- скрытые служебные поля FormSubmit (используются при отправке без JS) -->
+        <input type="hidden" name="_subject" value="Заявка">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" id="nextUrl" value="">
         <div class="field">
           <label for="name">Имя *</label>
           <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
@@ -480,7 +485,7 @@
         </div>
         <div class="field">
           <label for="serviceSelect">Выбранная услуга *</label>
-          <select id="serviceSelect" aria-describedby="serviceErr">
+          <select id="serviceSelect" name="Услуга" aria-describedby="serviceErr">
             <option value="">— выберите услугу —</option>
             <option value="Организация пространства">Организация пространства</option>
             <option value="Переезд под ключ">Переезд под ключ</option>
@@ -489,7 +494,7 @@
           <p class="err" id="serviceErr">Выберите услугу из списка или карточку в блоке «Услуги»</p>
         </div>
         <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
-        <p class="form-note" id="formNote">Черновик: при отправке данные проверяются на этой странице. Приём писем будет подключён при публикации.</p>
+        <p class="form-note" id="formNote">Нажимая «Отправить заявку», вы соглашаетесь, что Мария свяжется с вами по указанному контакту.</p>
         <div class="success" id="successBox">
           ✅ Спасибо! Заявка принята: <b id="successService"></b>. Свяжусь с вами по указанному контакту.
         </div>
@@ -599,7 +604,7 @@
     return /\+?[\d\s()\-]{10,}/.test(v); // phone: at least 10 digits-ish
   }
 
-  form.addEventListener('submit', function(e){
+  function onSubmit(e){
     e.preventDefault();
     successBox.classList.remove('show');
     var ok = true;
@@ -622,12 +627,23 @@
     }
 
     if (ok){
-      document.getElementById('successService').textContent = selected;
-      successBox.classList.add('show');
-      form.reset();
-      selectService(selected); // reset() cleared the select — restore it
+      // локальная валидация пройдена — синхронизируем тему письма с выбранной услугой
+      form.querySelector('input[name="_subject"]').value = 'Заявка на ' + selected;
+      // после отправки FormSubmit вернёт на этот же адрес с подтверждением
+      document.getElementById('nextUrl').value = location.origin + location.pathname + '?sent=1&service=' + encodeURIComponent(selected);
+      // отключаем наш обработчик и отправляем форму нативно на FormSubmit
+      form.removeEventListener('submit', onSubmit);
+      form.submit();
     }
-  });
+  }
+  form.addEventListener('submit', onSubmit);
+
+  // если вернулись после успешной отправки — показываем подтверждение
+  if (/[?&]sent=1/.test(location.search)){
+    document.getElementById('successService').textContent = decodeURIComponent((location.search.match(/service=([^&]*)/) || [,''])[1]);
+    successBox.classList.add('show');
+    history.replaceState(null, '', location.pathname);
+  }
 
   nameInput.addEventListener('input', function(){ if(nameInput.value.trim()) hideErr(nameErr, nameInput); });
   contactInput.addEventListener('input', function(){ if(contactInput.value.trim()) hideErr(contactErr, contactInput); });

@@ -7,20 +7,17 @@
 <meta name="description" content="Организация пространства, переезды под ключ и проектирование мебели. Мария Белканова — эксперт Первого канала, сертифицированный организатор пространства.">
 <style>
   :root{
-    --bg:#FAF7F2;
-    --bg-soft:#F1EAE0;
+    --bg:#FFFBFB;
+    --bg-soft:#FBEFEF;
     --card:#FFFFFF;
-    --ink:#3A3632;
-    --ink-soft:#7A7268;
-    --accent:#C0896D;        /* dusty rose from logo folders */
-    --accent-dark:#A66F52;
-    --accent-soft:#E8CDBE;   /* light pink from logo */
-    --sand:#C9B08C;          /* beige from logo */
-    --line:#E4DCD0;
-    --error:#B85C5C;
-    --ok:#6E8B6A;
+    --ink:#3A3536;
+    --ink-soft:#7E7677;
+    --accent:#DF8484;        /* основной акцент */
+    --accent-dark:#C36262;   /* hover / затемнённый акцент */
+    --accent-soft:#F7DEDE;   /* светлый оттенок акцента */
+    --line:#F0DADA;
     --radius:18px;
-    --shadow:0 10px 30px rgba(58,54,50,.08);
+    --shadow:0 10px 30px rgba(200,110,110,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -38,7 +35,7 @@
   /* ---------- header ---------- */
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(250,247,242,.92);backdrop-filter:blur(8px);
+    background:rgba(255,251,251,.92);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
   .nav{display:flex;align-items:center;gap:20px;padding:12px 24px;max-width:1120px;margin:0 auto}
@@ -89,26 +86,24 @@
 
   /* ---------- services ---------- */
   #services{background:var(--bg-soft)}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
   .card{
     background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
-    padding:26px;cursor:pointer;transition:border-color .15s,box-shadow .15s;
+    padding:26px;transition:box-shadow .15s,border-color .15s;
     display:flex;flex-direction:column;position:relative;
   }
-  .card:hover{box-shadow:var(--shadow)}
-  .card.selected{border-color:var(--accent)}
+  .card:hover{box-shadow:var(--shadow);border-color:var(--accent-soft)}
   .card .check{
     position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;
     border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
     font-size:13px;color:transparent;transition:all .15s;
   }
-  .card.selected .check{background:var(--accent);border-color:var(--accent);color:#fff}
-  .card h3{font-size:19px;margin-bottom:10px}
   .card .solves{color:var(--ink-soft);font-size:14.5px;margin-bottom:14px}
   .card ul{list-style:none;margin-bottom:20px}
   .card li{font-size:14px;color:var(--ink);padding:5px 0 5px 22px;position:relative}
-  .card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .card li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:700}
   .card .order{margin-top:auto}
+  .card h3{font-size:19px;margin-bottom:10px}
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
@@ -130,6 +125,41 @@
   .cert-acc .acc-body .cert-img img{width:100%;height:auto}
   .cert-photo-note{font-size:14px;color:var(--ink-soft)}
 
+  /* ---------- video list (inside about) ---------- */
+  .about-list .video-acc{margin-top:12px;margin-bottom:0}
+  .video-acc .acc-head{font-size:15px;padding:14px 18px}
+  .video-acc .vcount{
+    display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;
+  }
+  .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .vcard{
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;transition:box-shadow .15s,border-color .15s,transform .1s;
+  }
+  .vcard:hover{box-shadow:var(--shadow);border-color:var(--accent-soft)}
+  .vcard:active{transform:scale(.99)}
+  .vthumb{position:relative;display:block;padding-top:56.25%;background:var(--accent-soft);overflow:hidden}
+  .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(58,53,54,.12);transition:background .15s}
+  .vplay::before{
+    content:"";width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);
+    box-shadow:0 4px 14px rgba(0,0,0,.22);transition:transform .15s;
+  }
+  .vplay::after{
+    content:"";position:absolute;margin-left:4px;
+    border-left:13px solid var(--accent-dark);
+    border-top:8px solid transparent;border-bottom:8px solid transparent;
+  }
+  .vcard:hover .vplay{background:rgba(58,53,54,.04)}
+  .vcard:hover .vplay::before{transform:scale(1.08)}
+  .vmeta{display:flex;flex-direction:column;gap:4px;padding:11px 13px 13px}
+  .vtitle{font-size:13.5px;line-height:1.35;color:var(--ink);font-weight:600}
+  .vdate{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.07em}
+  .vnote{margin-top:14px;font-size:12.5px;line-height:1.45;color:var(--ink-soft)}
+  .vnote a{color:var(--accent-dark)}
+
   /* ---------- portfolio ---------- */
   .acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:14px;overflow:hidden}
   .acc-head{
@@ -150,55 +180,45 @@
   .full-portfolio a{color:var(--accent-dark);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent-soft);padding-bottom:2px}
   .full-portfolio a:hover{border-bottom-color:var(--accent)}
 
-  /* ---------- form ---------- */
-  #order{background:var(--bg-soft)}
-  .form-card{
+  /* ---------- prices ---------- */
+  #prices{background:var(--bg-soft)}
+  .price-list{display:grid;gap:12px;max-width:820px}
+  .price-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 22px;
+  }
+  .price-name{font-size:16px;color:var(--ink)}
+  .price-value{font-size:17px;font-weight:700;color:var(--accent-dark);white-space:nowrap}
+  .price-note{margin-top:24px;color:var(--ink-soft);font-size:14.5px;max-width:820px}
+
+  /* ---------- cta ---------- */
+  .cta-box{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:34px;max-width:560px;
+    box-shadow:var(--shadow);padding:40px;text-align:center;
   }
-  .field{margin-bottom:18px}
-  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
-  .field input{
-    width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
-    font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);
-    transition:border-color .15s;
-  }
-  .field select{
-    width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
-    font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink);
-    transition:border-color .15s;appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7268' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 16px center;
-  }
-  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
-  .field input.invalid,.field select.invalid{border-color:var(--error)}
-  .err{display:none;color:var(--error);font-size:13px;margin-top:6px}
-  .err.show{display:block}
-  .success{
-    display:none;background:#EDF4EC;border:1px solid var(--ok);color:#3E5A3C;
-    border-radius:12px;padding:16px 18px;font-size:15px;margin-top:16px;
-  }
-  .success.show{display:block}
-  .form-note{font-size:13px;color:var(--ink-soft);margin-top:14px}
+  .cta-box h2{margin-bottom:8px}
+  .cta-box .sub{margin:0 auto 26px;text-align:center}
 
   /* ---------- footer ---------- */
-  footer{background:var(--ink);color:#E8E2DA;padding:56px 0 36px}
+  footer{background:var(--accent);color:#FFF6F6;padding:56px 0 36px}
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
   .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
   .foot-brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;opacity:.85}
   .foot-brand span{font-weight:700;font-size:16px;color:#fff}
-  .foot-desc{color:#B8AFA3;font-size:14.5px;max-width:420px;margin-bottom:24px}
+  .foot-desc{color:#FFF1F1;font-size:14.5px;max-width:420px;margin-bottom:24px}
   .foot-links{display:grid;gap:12px;align-content:start}
-  .foot-links a{color:#E8E2DA;text-decoration:none;font-size:15.5px;display:flex;gap:10px;align-items:center;transition:color .15s}
-  .foot-links a:hover{color:var(--accent-soft)}
-  .foot-links .tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8F867A}
+  .foot-links a{color:#FFF6F6;text-decoration:none;font-size:15.5px;display:flex;gap:10px;align-items:center;transition:color .15s}
+  .foot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .foot-links .tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#FFE3E3}
   .channel{
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
     border-radius:14px;padding:18px 20px;
   }
   .channel h4{font-size:15px;color:#fff;margin-bottom:6px}
-  .channel p{font-size:13.5px;color:#B8AFA3;margin-bottom:12px}
-  .copyright{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#8F867A;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .channel p{font-size:13.5px;color:#FFF1F1;margin-bottom:12px}
+  .channel a{color:#fff;font-weight:600}
+  .copyright{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;color:#FFE3E3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
@@ -216,7 +236,6 @@
     .wrap{padding:0 16px}
     .hero{padding:52px 0 40px}
     .hero-photo .frame img{height:340px}
-    .form-card{padding:22px 18px}
     .btn{width:100%}
     .hero-cta .btn{width:100%}
     .nav .btn{width:auto;padding:10px 14px;font-size:14px}
@@ -224,6 +243,10 @@
     .acc-head .count{display:none}
     .pgrid{grid-template-columns:1fr 1fr;gap:8px}
     .pgrid img{height:130px}
+    .about-list li{padding-left:22px;font-size:15.5px}
+    .vgrid{grid-template-columns:1fr;gap:12px}
+    .price-row{flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px}
+    .price-value{font-size:16px}
   }
 </style>
 </head>
@@ -239,9 +262,10 @@
       <a href="#services">Услуги</a>
       <a href="#about">Обо мне</a>
       <a href="#portfolio">Портфолио</a>
+      <a href="#prices">Цены</a>
       <a href="#contacts">Контакты</a>
     </div>
-    <a class="btn" href="#order">Оставить заявку</a>
+    <a class="btn" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Оставить заявку</a>
   </nav>
 </header>
 
@@ -254,15 +278,14 @@
       <div>
         <span class="eyebrow">Организатор пространства · Москва, МО, СПб, ОАЭ, Казахстан</span>
         <h1>В мире столько нестабильного, что единственное, что вы можете контролировать —<br><em>это порядок в вашем доме.</em></h1>
-        <p>Помогаю разобрать шкафы, выстроить системы хранения, организовать переезд без стресса и спроектировать мебель и дом, в котором всё на месте.</p>
+        <p>Решу проблему с гардеробом, шкафом, кухней, постирочной и любой другой частью дома. Выстрою систему хранения или организую переезд без стресса. Подберу решение для проекта мебели и дома, в котором всё на месте.</p>
         <div class="hero-cta">
-          <a class="btn" href="#services">Выбрать услугу →</a>
           <a class="btn ghost" href="#portfolio">Смотреть работы</a>
         </div>
         <div class="hero-facts">
-          <div>🕐 Более 4000 часов</div>
-          <div>🏠 Организовано более 250 помещений</div>
-          <div>📦 Более 100 переездов</div>
+          <div>🕐 4000+ часов работы с клиентами</div>
+          <div>🏠 Организовано 250+ помещений</div>
+          <div>📦 100+ завершённых переездов</div>
         </div>
       </div>
       <div class="hero-photo">
@@ -275,11 +298,10 @@
   <section id="services">
     <div class="wrap">
       <h2>Услуги</h2>
-      <p class="sub">Выберите одну услугу — она подставится в форму заявки ниже.</p>
-      <div class="cards" role="radiogroup" aria-label="Выбор услуги">
+      <p class="sub">Нажмите на услугу, чтобы обсудить задачу в Telegram.</p>
+      <div class="cards">
 
-        <div class="card" data-service="Организация пространства" role="radio" aria-checked="false" tabindex="0">
-          <span class="check" aria-hidden="true">✓</span>
+        <div class="card">
           <h3>Организация пространства</h3>
           <p class="solves">Решает проблемы: вещи не находят места, шкафы забиты, уборка занимает выходные, а «система хранения» заканчивается коробкой под диваном.</p>
           <ul>
@@ -288,11 +310,10 @@
             <li>Подбор органайзеров и понятные правила хранения</li>
             <li>Порядок, который легко поддерживать</li>
           </ul>
-          <button class="btn order" type="button" data-order="Организация пространства">Заказать</button>
+          <a class="btn order" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
         </div>
 
-        <div class="card" data-service="Переезд под ключ" role="radio" aria-checked="false" tabindex="0">
-          <span class="check" aria-hidden="true">✓</span>
+        <div class="card">
           <h3>Переезд под ключ</h3>
           <p class="solves">Решает проблемы: сборы растягиваются на недели, что-то теряется, новая квартира превращается в склад коробок на месяцы.</p>
           <ul>
@@ -303,11 +324,10 @@
             <li>Инструктаж по поддержанию порядка</li>
             <li>Обучение персонала системе хранения и складыванию</li>
           </ul>
-          <button class="btn order" type="button" data-order="Переезд под ключ">Заказать</button>
+          <a class="btn order" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
         </div>
 
-        <div class="card" data-service="Проектирование мебели" role="radio" aria-checked="false" tabindex="0">
-          <span class="check" aria-hidden="true">✓</span>
+        <div class="card">
           <h3>Проектирование мебели</h3>
           <p class="solves">Решает проблемы: стандартная мебель не вписывается, места мало, а хочется, чтобы каждая полка работала на хранение.</p>
           <ul>
@@ -316,7 +336,41 @@
             <li>Спецификации для мебельной мастерской</li>
             <li>Авторский надзор на установке</li>
           </ul>
-          <button class="btn order" type="button" data-order="Проектирование мебели">Заказать</button>
+          <a class="btn order" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
+        </div>
+
+        <div class="card">
+          <h3>Сопровождение дизайн проекта</h3>
+          <p class="solves">Решает проблемы: дизайнер продумал красоту, но не хранение — в итоге вещам негде жить, а системы хранения появляются уже после ремонта.</p>
+          <ul>
+            <li>Консультация по готовому проекту мебели</li>
+            <li>Подбор систем хранения на этапах стройки и проектирования</li>
+          </ul>
+          <a class="btn order" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
+        </div>
+
+        <div class="card">
+          <h3>Подготовка квартир к сдаче в аренду</h3>
+          <p class="solves">Решает проблемы: квартира простаивает, а для сдачи нужно быстро привести её в порядок и понять, что оставить, а что убрать.</p>
+          <ul>
+            <li>Анализ и оценка состояния</li>
+            <li>Вывоз неактуальных вещей и мебели</li>
+            <li>Организация необходимого уровня ремонта</li>
+            <li>Организация пространства под цели аренды</li>
+          </ul>
+          <a class="btn order" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
+        </div>
+
+        <div class="card">
+          <h3>Под запрос</h3>
+          <p class="solves">Отдельные задачи, которые не входят в основные услуги — берусь, если это про порядок в доме и ваше удобство.</p>
+          <ul>
+            <li>Сбор/разбор чемоданов в путешествие</li>
+            <li>Подготовка квартиры к приходу гостей</li>
+            <li>Подготовка квартиры к Новому году и организация хранения игрушек, ёлки, декора</li>
+            <li>Смена сезонов гардероба</li>
+          </ul>
+          <a class="btn order" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
         </div>
 
       </div>
@@ -335,7 +389,51 @@
           <p class="about-name">Мария Белканова</p>
           <p class="about-role">Организатор пространства</p>
           <ul class="about-list">
-            <li>Постоянный эксперт на Первом канале в программе <a href="https://www.1tv.ru/shows/dobroe-utro" target="_blank" rel="noopener">«Доброе утро»</a></li>
+            <li>Постоянный эксперт на Первом канале в программе <a href="https://www.1tv.ru/shows/dobroe-utro" target="_blank" rel="noopener">«Доброе утро»</a>
+              <div class="acc video-acc">
+                <button class="acc-head" type="button" aria-expanded="false">
+                  <span>🎬 Видеосюжеты со мной<span class="vcount">8</span></span>
+                  <span class="arrow">▾</span>
+                </button>
+                <div class="acc-body">
+                  <div class="vgrid">
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/battl-vse-po-polochkam-kto-bystree-tomu-priz-dobroe-utro-fragment-vypuska-ot-04-12-2026" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video1.jpg" alt="Баттл «Всё по полочкам» в программе «Доброе утро»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Баттл «Всё по полочкам»: кто быстрее — тому приз!</span><span class="vdate">04.12.2026</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/shkaf-mesta-bolshe-chem-kazhetsya-dobroe-utro-fragment-vypuska-ot-29-05-2025" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video2.jpg" alt="Сюжет «Шкаф: места больше, чем кажется»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Шкаф: места больше, чем кажется</span><span class="vdate">29.05.2025</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/vydvizhnoy-yashik-iz-kuhonnoy-polki-dobroe-utro-fragment-vypuska-ot-21-03-2024" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video3.jpg" alt="Сюжет «Выдвижной ящик из кухонной полки»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Выдвижной ящик из кухонной полки</span><span class="vdate">21.03.2024</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/malo-mesta-vyruchit-vydvizhnoy-konteyner-dobroe-utro-fragment-vypuska-ot-28-08-2024" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video4.jpg" alt="Сюжет «Мало места? Выручит выдвижной контейнер»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Мало места? Выручит выдвижной контейнер</span><span class="vdate">28.08.2024</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/skladyvaem-odezhdu-konvertikami-dobroe-utro-fragment-vypuska-ot-20-02-2025" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video5.jpg" alt="Сюжет «Складываем одежду конвертиками»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Складываем бадлон, пижаму и худи конвертиками</span><span class="vdate">20.02.2025</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/futbolki-po-poryadku-stanovis-dobroe-utro-fragment-vypuska-ot-28-11-2024" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video6.jpg" alt="Сюжет «Футболки, по порядку становись!»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Складываем футболки по порядку</span><span class="vdate">28.11.2024</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/raz-rubashka-dva-rubashka-dobroe-utro-fragment-vypuska-ot-11-04-2024" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video7.jpg" alt="Сюжет «Раз рубашка, два рубашка»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Складываем рубашки: раз рубашка, два рубашка</span><span class="vdate">11.04.2024</span></span>
+                    </a>
+                    <a class="vcard" href="https://www.1tv.ru/shows/dobroe-utro/vsyakie-hitrosti/pravila-slozheniya-futbolok-dobroe-utro-fragment-vypuska-ot-12-02-2024" target="_blank" rel="noopener">
+                      <span class="vthumb"><img src="photos/video8.jpg" alt="Сюжет «Правила сложения футболок»" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+                      <span class="vmeta"><span class="vtitle">Правила сложения футболок</span><span class="vdate">12.02.2024</span></span>
+                    </a>
+                  </div>
+                  <p class="vnote">Нажмите на сюжет — видео откроется на сайте <a href="https://www.1tv.ru/shows/dobroe-utro" target="_blank" rel="noopener">Первого канала</a> в новой вкладке.</p>
+                </div>
+              </div>
+            </li>
             <li>Ведущая workshop по хранению и порядку в Лемана Про — <a href="https://t.me/lemanapro" target="_blank" rel="noopener">канал @lemanapro</a></li>
             <li>Работа с celebrity — <a href="https://t.me/vsenamesto/414" target="_blank" rel="noopener">пример проекта в канале</a></li>
           </ul>
@@ -454,43 +552,41 @@
     </div>
   </section>
 
-  <!-- ORDER FORM -->
+  <!-- PRICES -->
+  <section id="prices">
+    <div class="wrap">
+      <h2>Цены</h2>
+      <p class="sub">Ориентировочная стоимость — точная сумма зависит от объёма работ.</p>
+      <div class="price-list">
+        <div class="price-row">
+          <span class="price-name">Организация гардероба / кухни / кладовой / детской</span>
+          <span class="price-value">от 30 000 ₽</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Организация постирочной / санузлов / других зон</span>
+          <span class="price-value">от 20 000 ₽</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Переезд под ключ</span>
+          <span class="price-value">от 100 000 ₽</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Консультация</span>
+          <span class="price-value">от 5 000 ₽</span>
+        </div>
+      </div>
+      <p class="price-note">Финальная стоимость проектов рассчитывается под индивидуальный запрос и план задач после обсуждения проекта. Определяется исходя из объёмов вещей и других параметров.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
   <section id="order">
     <div class="wrap">
-      <h2>Заявка</h2>
-      <p class="sub">Имя и один контакт — телефон или почта. Отвечу и договоримся о удобное для вас время.</p>
-      <form class="form-card" id="orderForm" action="https://formsubmit.co/belkanovamariia@gmail.com" method="POST" novalidate>
-        <!-- скрытые служебные поля FormSubmit (используются при отправке без JS) -->
-        <input type="hidden" name="_subject" value="Заявка">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" id="nextUrl" value="">
-        <div class="field">
-          <label for="name">Имя *</label>
-          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
-          <p class="err" id="nameErr">Пожалуйста, введите имя</p>
-        </div>
-        <div class="field">
-          <label for="contact">Телефон или e-mail *</label>
-          <input type="text" id="contact" name="contact" placeholder="+7 900 000-00-00 или mail@example.ru" autocomplete="tel">
-          <p class="err" id="contactErr">Оставьте телефон или почту, чтобы я могла связаться</p>
-        </div>
-        <div class="field">
-          <label for="serviceSelect">Выбранная услуга *</label>
-          <select id="serviceSelect" name="Услуга" aria-describedby="serviceErr">
-            <option value="">— выберите услугу —</option>
-            <option value="Организация пространства">Организация пространства</option>
-            <option value="Переезд под ключ">Переезд под ключ</option>
-            <option value="Проектирование мебели">Проектирование мебели</option>
-          </select>
-          <p class="err" id="serviceErr">Выберите услугу из списка или карточку в блоке «Услуги»</p>
-        </div>
-        <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
-        <p class="form-note" id="formNote">Нажимая «Отправить заявку», вы соглашаетесь, что Мария свяжется с вами по указанному контакту.</p>
-        <div class="success" id="successBox">
-          ✅ Спасибо! Заявка принята: <b id="successService"></b>. Свяжусь с вами по указанному контакту.
-        </div>
-      </form>
+      <div class="cta-box">
+        <h2>Обсудим вашу задачу?</h2>
+        <p class="sub">Напишите в Telegram — расскажу, с чего начать, и подберу подходящее решение.</p>
+        <a class="btn" href="https://t.me/vsenamesto_online" target="_blank" rel="noopener">Обратиться за услугой</a>
+      </div>
     </div>
   </section>
 
@@ -526,50 +622,6 @@
 
 <script>
 (function(){
-  /* ---------- service selection ---------- */
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-service]'));
-  var serviceSelect = document.getElementById('serviceSelect');
-  var serviceErr = document.getElementById('serviceErr');
-  var selected = null;
-
-  function selectService(name){
-    selected = name;
-    cards.forEach(function(c){
-      var on = c.getAttribute('data-service') === name;
-      c.classList.toggle('selected', on);
-      c.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
-    if (name){
-      serviceSelect.value = name;
-    }
-    hideErr(serviceErr);
-    hideErr(nameErr); hideErr(contactErr);
-    nameInput.classList.remove('invalid'); contactInput.classList.remove('invalid'); serviceSelect.classList.remove('invalid');
-  }
-
-  cards.forEach(function(c){
-    var name = c.getAttribute('data-service');
-    c.addEventListener('click', function(e){
-      if (e.target.closest('.order')) return; // handled by button
-      selectService(name);
-    });
-    c.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectService(name); }
-    });
-  });
-
-  document.querySelectorAll('.order[data-order]').forEach(function(b){
-    b.addEventListener('click', function(e){
-      e.stopPropagation();
-      selectService(b.getAttribute('data-order'));
-      document.getElementById('order').scrollIntoView({behavior:'smooth'});
-    });
-  });
-
-  serviceSelect.addEventListener('change', function(){
-    selectService(this.value || null);
-  });
-
   /* ---------- accordion ---------- */
   document.querySelectorAll('.acc-head').forEach(function(h){
     h.addEventListener('click', function(){
@@ -578,67 +630,6 @@
       h.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
-
-  /* ---------- form validation (local, first run) ---------- */
-  var form = document.getElementById('orderForm');
-  var nameInput = document.getElementById('name');
-  var contactInput = document.getElementById('contact');
-  var nameErr = document.getElementById('nameErr');
-  var contactErr = document.getElementById('contactErr');
-  var successBox = document.getElementById('successBox');
-
-  function showErr(el, input){ el.classList.add('show'); if(input) input.classList.add('invalid'); }
-  function hideErr(el, input){ el.classList.remove('show'); if(input) input.classList.remove('invalid'); }
-
-  function validContact(v){
-    v = v.trim();
-    if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    return /\+?[\d\s()\-]{10,}/.test(v); // phone: at least 10 digits-ish
-  }
-
-  function onSubmit(e){
-    e.preventDefault();
-    successBox.classList.remove('show');
-    var ok = true;
-
-    if (!nameInput.value.trim()){ showErr(nameErr, nameInput); ok = false; }
-    else hideErr(nameErr, nameInput);
-
-    if (!contactInput.value.trim()){ showErr(contactErr, contactInput); ok = false; }
-    else if (!validContact(contactInput.value)){
-      contactErr.textContent = 'Похоже, в контакте ошибка — проверьте телефон или почту';
-      showErr(contactErr, contactInput); ok = false;
-    }
-    else hideErr(contactErr, contactInput);
-
-    if (!selected || !serviceSelect.value){
-      serviceSelect.classList.add('invalid');
-      serviceErr.classList.add('show');
-      document.getElementById('services').scrollIntoView({behavior:'smooth'});
-      ok = false;
-    }
-
-    if (ok){
-      // локальная валидация пройдена — синхронизируем тему письма с выбранной услугой
-      form.querySelector('input[name="_subject"]').value = 'Заявка на ' + selected;
-      // после отправки FormSubmit вернёт на этот же адрес с подтверждением
-      document.getElementById('nextUrl').value = location.origin + location.pathname + '?sent=1&service=' + encodeURIComponent(selected);
-      // отключаем наш обработчик и отправляем форму нативно на FormSubmit
-      form.removeEventListener('submit', onSubmit);
-      form.submit();
-    }
-  }
-  form.addEventListener('submit', onSubmit);
-
-  // если вернулись после успешной отправки — показываем подтверждение
-  if (/[?&]sent=1/.test(location.search)){
-    document.getElementById('successService').textContent = decodeURIComponent((location.search.match(/service=([^&]*)/) || [,''])[1]);
-    successBox.classList.add('show');
-    history.replaceState(null, '', location.pathname);
-  }
-
-  nameInput.addEventListener('input', function(){ if(nameInput.value.trim()) hideErr(nameErr, nameInput); });
-  contactInput.addEventListener('input', function(){ if(contactInput.value.trim()) hideErr(contactErr, contactInput); });
 })();
 </script>
 </body>

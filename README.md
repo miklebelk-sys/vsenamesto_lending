@@ -84,7 +84,7 @@
 - Весь контент (фото, тексты) лежит локально; внутренние пути вида `photos/...` предполагают
   размещение папки `photos/` рядом с `index.html`.
 - В git-репозитории `vsenamesto_lending` (remote `origin` — `github.com/miklebelk-sys/vsenamesto_lending`)
-  фото и обновлённый README закоммичены локально (коммит `f67a4ae`), но два локальных коммита
+  фото, README, AGENTS.md и `.gitignore` закоммичены локально, но локальные коммиты
   ещё не отправлены в `origin` (push не выполнялся).
 
 ## Скриншоты

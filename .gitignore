@@ -1,0 +1,12 @@
+# Локальные файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+.idea/
+.vscode/
+
+# Служебные файлы локальных проверок (не входят в лендинг)
+*.log
+screenshots/

@@ -83,9 +83,8 @@
 - Нет связи с порталом `start/`: заявки в портале клиент создаёт отдельно после получения доступа от менеджера.
 - Весь контент (фото, тексты) лежит локально; внутренние пути вида `photos/...` предполагают
   размещение папки `photos/` рядом с `index.html`.
-- В git-репозитории `vsenamesto_lending` (remote `origin` — `github.com/miklebelk-sys/vsenamesto_lending`)
-  фото, README, AGENTS.md и `.gitignore` закоммичены локально, но локальные коммиты
-  ещё не отправлены в `origin` (push не выполнялся).
+- Репозиторий `vsenamesto_lending` опубликован на GitHub (`github.com/miklebelk-sys/vsenamesto_lending`),
+  ветка `main` отправлена в `origin`.
 
 ## Скриншоты
 
